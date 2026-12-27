@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@shared/*": ["./src/*"],
+      "@main/*": ["./electron/*"]
+    }
+  },
+  "include": [
+    "electron/**/*",
+    "src/database/**/*",
+    "src/services/**/*",
+    "src/types/**/*",
+    "src/utils/**/*",
+    "tests/setup.ts",
+    "tests/unit/databaseAndService.test.ts",
+    "tests/unit/posAndDues.test.ts",
+    "tests/unit/kitchen.test.ts",
+    "tests/unit/inventoryAndPurchases.test.ts",
+    "tests/e2e/**/*",
+    "electron.vite.config.ts",
+    "drizzle.config.ts",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ]
+}

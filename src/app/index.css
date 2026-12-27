@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+ * Menova Local Centralized Design Tokens (Light & Dark Themes)
+ * ============================================================================ */
+:root {
+  color-scheme: light;
+
+  --menova-bg-app: #f8fafc;
+  --menova-bg-sidebar: #ffffff;
+  --menova-bg-header: #ffffff;
+  --menova-bg-surface: #ffffff;
+  --menova-bg-surface-alt: #f8fafc;
+  --menova-bg-surface-muted: #f1f5f9;
+  --menova-bg-input: #ffffff;
+  --menova-bg-hover: #f1f5f9;
+  --menova-bg-overlay: rgba(15, 23, 42, 0.45);
+
+  --menova-border-subtle: #f1f5f9;
+  --menova-border-default: #e2e8f0;
+  --menova-border-strong: #cbd5e1;
+
+  --menova-text-primary: #0f172a;
+  --menova-text-secondary: #334155;
+  --menova-text-muted: #64748b;
+  --menova-text-subtle: #94a3b8;
+
+  --menova-brand-bg: #0f172a;
+  --menova-brand-bg-hover: #1e293b;
+  --menova-brand-fg: #ffffff;
+  --menova-accent-amber: #d97706;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --menova-bg-app: #0d1321;
+  --menova-bg-sidebar: #090e1a;
+  --menova-bg-header: #111827;
+  --menova-bg-surface: #162032;
+  --menova-bg-surface-alt: #1b263b;
+  --menova-bg-surface-muted: #202e47;
+  --menova-bg-input: #101829;
+  --menova-bg-hover: #1f2b42;
+  --menova-bg-overlay: rgba(3, 7, 18, 0.72);
+
+  --menova-border-subtle: #1e2a3f;
+  --menova-border-default: #28354d;
+  --menova-border-strong: #394b6b;
+
+  --menova-text-primary: #f1f5f9;
+  --menova-text-secondary: #cbd5e1;
+  --menova-text-muted: #94a3b8;
+  --menova-text-subtle: #64748b;
+
+  --menova-brand-bg: #f59e0b;
+  --menova-brand-bg-hover: #fbbf24;
+  --menova-brand-fg: #0f172a;
+  --menova-accent-amber: #f59e0b;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--menova-bg-app);
+    color: var(--menova-text-primary);
+    font-family:
+      'Segoe UI',
+      Inter,
+      -apple-system,
+      BlinkMacSystemFont,
+      Roboto,
+      'Helvetica Neue',
+      sans-serif;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']),
+  select,
+  textarea {
+    background-color: var(--menova-bg-input);
+    color: var(--menova-text-primary);
+    border-color: var(--menova-border-strong);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--menova-text-subtle);
+  }
+
+  select option {
+    background-color: var(--menova-bg-surface);
+    color: var(--menova-text-primary);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+ * Consistent Semantic Component Classes & Receipt Print Safeguards
+ * ============================================================================ */
+@layer components {
+  .menova-app-canvas {
+    background-color: var(--menova-bg-app);
+    color: var(--menova-text-primary);
+  }
+
+  .menova-sidebar {
+    background-color: var(--menova-bg-sidebar);
+    border-color: var(--menova-border-default);
+  }
+
+  .menova-header {
+    background-color: var(--menova-bg-header);
+    border-color: var(--menova-border-default);
+  }
+
+  .menova-surface {
+    background-color: var(--menova-bg-surface);
+    border-color: var(--menova-border-default);
+    color: var(--menova-text-primary);
+  }
+
+  .menova-surface-alt {
+    background-color: var(--menova-bg-surface-alt);
+    border-color: var(--menova-border-default);
+  }
+
+  .menova-table-head {
+    background-color: var(--menova-bg-surface-alt);
+    border-color: var(--menova-border-default);
+    color: var(--menova-text-muted);
+  }
+
+  .menova-modal-panel {
+    background-color: var(--menova-bg-surface);
+    border-color: var(--menova-border-default);
+    color: var(--menova-text-primary);
+  }
+
+  .menova-btn-primary {
+    background-color: var(--menova-brand-bg);
+    color: var(--menova-brand-fg);
+  }
+  .menova-btn-primary:hover:not(:disabled) {
+    background-color: var(--menova-brand-bg-hover);
+  }
+
+  .menova-btn-secondary {
+    background-color: var(--menova-bg-surface);
+    border-color: var(--menova-border-strong);
+    color: var(--menova-text-secondary);
+  }
+  .menova-btn-secondary:hover:not(:disabled) {
+    background-color: var(--menova-bg-hover);
+  }
+
+  /* Thermal Receipt / KOT Paper Preview — always high-contrast white paper & black ink */
+  .menova-receipt-paper {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    color-scheme: light !important;
+  }
+  .menova-receipt-paper * {
+    border-color: #94a3b8;
+  }
+}
+
+/* Guarantee OS Print / Reports Print never prints dark backgrounds onto paper */
+@media print {
+  :root,
+  html,
+  body,
+  .dark,
+  .dark * {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    color-scheme: light !important;
+    box-shadow: none !important;
+  }
+}
